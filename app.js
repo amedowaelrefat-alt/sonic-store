@@ -596,7 +596,7 @@
   const iconFor = (product) => SPEC_ICONS[product.icon] || SPEC_ICONS.phone;
 
   // One place to swap artwork: drop real photography in assets/products and change this extension.
-  const PHOTO_EXT = "svg";
+  const PHOTO_EXT = "jpg";
   const photoFor = (product) => `assets/products/${product.id}.${PHOTO_EXT}`;
 
   const productCard = (product, index) => {

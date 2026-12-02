@@ -2669,7 +2669,7 @@ input {
   .nav-toggle { width: 42px; height: 42px; }
   .header-actions { gap: 6px; }
   .icon-btn, .cart-btn { width: 42px; height: 42px; }
-  .product-photo { object-fit: contain; }
+  .product-photo { object-fit: cover; }
   .add-btn, .quick-view { min-height: 44px; }
   .filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
   .filter-btn { flex: 0 0 auto; }
