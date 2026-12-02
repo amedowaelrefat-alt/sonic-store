@@ -596,7 +596,7 @@
   const iconFor = (product) => SPEC_ICONS[product.icon] || SPEC_ICONS.phone;
 
   // One place to swap artwork: drop real photography in assets/products and change this extension.
-  const PHOTO_EXT = "svg";
+  const PHOTO_EXT = "jpg";
   const photoFor = (product) => `assets/products/${product.id}.${PHOTO_EXT}`;
 
   const productCard = (product, index) => {
@@ -612,6 +612,9 @@
         <div class="product-visual">
           ${badge}
           <span class="product-icon">${iconFor(product)}</span>
+          <img class="product-photo" src="${photoFor(product)}" alt="${product.name}"
+            width="900" height="900" loading="lazy" decoding="async"
+            onerror="this.closest('.product-visual').classList.add('no-photo'); this.remove();" />
           <button class="quick-view" type="button" data-quick="${product.id}" aria-label="نظرة سريعة على ${product.name}">نظرة سريعة</button>
         </div>
         <div class="product-body">
@@ -1105,7 +1108,11 @@
 
     quickProductId = id;
     quickLastFocus = document.activeElement;
-    quickVisual.innerHTML = `<span class="product-icon">${iconFor(product)}</span>`;
+    quickVisual.innerHTML = `
+      <img class="product-photo" src="${photoFor(product)}" alt="${product.name}"
+        width="900" height="900" decoding="async"
+        onerror="this.closest('.quick-visual').classList.add('no-photo'); this.remove();" />
+      <span class="product-icon">${iconFor(product)}</span>`;
     quickCategory.textContent = product.categoryLabel;
     quickTitle.textContent = product.name;
     quickDesc.textContent = product.description;
