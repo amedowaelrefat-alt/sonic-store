@@ -46,24 +46,31 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 24px);
   -webkit-text-size-adjust: 100%;
+  height: auto;
+  min-height: 100%;
+  overflow-y: auto;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--text);
   font-family: "Cairo", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.7;
   overflow-x: hidden;
+  overflow-y: auto;
+  touch-action: pan-y pinch-zoom;
   transition: background-color 0.35s ease, color 0.35s ease;
-  overscroll-behavior-y: none;
+  overscroll-behavior-y: auto;
 }
 
 body.cart-open,
 body.modal-open {
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 /* components set their own display; the attribute still has to win */

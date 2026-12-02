@@ -1220,6 +1220,14 @@
 
   /* ---------- boot ---------- */
 
+  const unlockPageScroll = () => {
+    document.body.classList.remove("cart-open", "modal-open");
+  };
+
+  unlockPageScroll();
+  window.addEventListener("pageshow", unlockPageScroll);
+  window.addEventListener("focus", unlockPageScroll);
+
   renderProducts();
   renderCart();
 })();
