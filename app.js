@@ -205,7 +205,7 @@
       </svg>`
   };
 
-  const products = [
+  let products = [
     {
       id: "iphone-17-pro",
       brand: "Apple",
@@ -567,7 +567,50 @@
     }
   ];
 
-  const productById = new Map(products.map((product) => [product.id, product]));
+  const supabaseConfig = window.SONIC_SUPABASE || {};
+  const supabase = supabaseConfig.url && supabaseConfig.anonKey
+    ? window.supabase?.createClient(supabaseConfig.url, supabaseConfig.anonKey)
+    : null;
+
+  const loadSupabaseProducts = async () => {
+    if (!supabase) return;
+    const { data, error } = await supabase
+      .from("products")
+      .select("*")
+      .eq("active", true)
+      .order("sort_order", { ascending: true });
+
+    if (error || !data?.length) return;
+
+    products = data.map((item) => ({
+      id: item.id,
+      brand: item.brand,
+      name: item.name,
+      category: item.category,
+      categoryLabel: item.category_label,
+      price: item.price,
+      oldPrice: item.old_price,
+      badge: item.badge,
+      badgeHot: item.badge_hot,
+      icon: item.icon,
+      specs: item.specs || [],
+      description: item.description || "",
+      image_url: item.image_url
+    }));
+    productById = new Map(products.map((product) => [product.id, product]));
+    renderProducts();
+  };
+
+  const saveSupabaseOrder = async (orderNumber, items, total) => {
+    if (!supabase) return;
+    await supabase.from("orders").insert({
+      order_number: orderNumber,
+      items,
+      total
+    });
+  };
+
+  let productById = new Map(products.map((product) => [product.id, product]));
 
   const productGrid = $("#productGrid");
   const emptyState = $("#emptyState");
@@ -612,6 +655,7 @@
         <div class="product-visual${product.category === "phone" ? " is-tappable" : ""}"${product.category === "phone" ? ` data-quick="${product.id}" role="button" tabindex="0" aria-label="شوف مواصفات وسعر ${product.name}"` : ""}>
           ${badge}
           <span class="product-icon">${iconFor(product)}</span>
+          ${product.image_url ? `<img class="product-photo" src="${product.image_url}" alt="${product.name}" loading="lazy" decoding="async" onerror="this.remove(); this.parentElement?.classList.add('no-photo');" />` : ""}
         </div>
         <div class="product-body">
           <span class="product-category">${product.categoryLabel}</span>
@@ -1084,6 +1128,8 @@
 
     const whatsappUrl = `https://wa.me/201062199451?text=${encodeURIComponent(message)}`;
 
+    saveSupabaseOrder(orderNumber, items, total);
+
     cart.clear();
     renderCart();
     closeCart();
@@ -1113,7 +1159,7 @@
 
     quickProductId = id;
     quickLastFocus = document.activeElement;
-    quickVisual.innerHTML = `<span class="product-icon">${iconFor(product)}</span>`;
+    quickVisual.innerHTML = `${product.image_url ? `<img class="quick-product-photo" src="${product.image_url}" alt="${product.name}" decoding="async" />` : `<span class="product-icon">${iconFor(product)}</span>`}`;
     quickCategory.textContent = product.categoryLabel;
     quickTitle.textContent = product.name;
     quickDesc.textContent = product.description;
@@ -1237,6 +1283,7 @@
 
   renderProducts();
   renderCart();
+  loadSupabaseProducts();
 
   /* ---------- cursor effect ---------- */
 

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SONIC | لوحة الإدارة</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{min-height:100vh}.admin-shell{width:min(1180px,calc(100% - 32px));margin:30px auto}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.admin-grid{display:grid;grid-template-columns:380px 1fr;gap:18px}.admin-card{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:20px}.admin-card input,.admin-card textarea,.admin-card select{width:100%;margin:7px 0 12px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{padding:10px;border-bottom:1px solid var(--line);text-align:right}.admin-actions{display:flex;gap:8px}.login-box{max-width:420px;margin:15vh auto}.hidden{display:none!important}@media(max-width:820px){.admin-grid{grid-template-columns:1fr}.admin-table{font-size:.78rem}}
+  </style>
+</head>
+<body>
+  <main class="admin-shell">
+    <section id="loginBox" class="admin-card login-box">
+      <h1>دخول الإدارة</h1>
+      <input id="email" type="email" placeholder="البريد الإلكتروني">
+      <input id="password" type="password" placeholder="كلمة المرور">
+      <button class="btn btn-primary" id="loginBtn" type="button">دخول</button>
+      <p id="loginMsg"></p>
+    </section>
+
+    <section id="adminApp" class="hidden">
+      <header class="admin-head"><h1>لوحة SONIC</h1><button class="btn btn-ghost" id="logoutBtn">تسجيل خروج</button></header>
+      <div class="admin-grid">
+        <aside class="admin-card">
+          <h2 id="formTitle">إضافة منتج</h2>
+          <input id="productId" placeholder="معرف المنتج: iphone-17-pro">
+          <input id="brand" placeholder="الماركة">
+          <input id="name" placeholder="اسم المنتج">
+          <select id="category"><option value="phone">هواتف</option><option value="tablet">تابلت</option><option value="laptop">لابتوب</option><option value="audio">سماعات</option><option value="charger">شواحن</option><option value="watch">ساعات</option><option value="accessory">إكسسوارات</option></select>
+          <input id="categoryLabel" placeholder="اسم التصنيف بالعربي">
+          <input id="price" type="number" placeholder="السعر">
+          <input id="oldPrice" type="number" placeholder="السعر القديم (اختياري)">
+          <input id="badge" placeholder="الشارة">
+          <input id="icon" placeholder="الأيقونة: phone/audio/laptop/watch/tablet">
+          <textarea id="specs" rows="3" placeholder="المواصفات مفصولة بـ،"></textarea>
+          <textarea id="description" rows="4" placeholder="الوصف"></textarea>
+          <input id="imageUrl" type="url" placeholder="رابط صورة المنتج">
+          <input id="imageFile" type="file" accept="image/*">
+          <button class="btn btn-primary" id="saveBtn">حفظ المنتج</button>
+        </aside>
+        <section class="admin-card" style="overflow-x:auto">
+          <h2>المنتجات والطلبات</h2>
+          <table class="admin-table"><thead><tr><th>المنتج</th><th>السعر</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="productsTable"></tbody></table>
+          <h3 style="margin-top:28px">الطلبات</h3>
+          <table class="admin-table"><thead><tr><th>رقم الطلب</th><th>الإجمالي</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="ordersTable"></tbody></table>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
