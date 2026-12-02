@@ -611,9 +611,6 @@
       <article class="product-card" data-id="${product.id}" style="--i:${index}">
         <div class="product-visual">
           ${badge}
-          <img class="product-photo" src="${photoFor(product)}" alt="${product.name}"
-            width="900" height="900" loading="lazy" decoding="async"
-            onerror="this.closest('.product-visual').classList.add('no-photo'); this.remove();" />
           <span class="product-icon">${iconFor(product)}</span>
           <button class="quick-view" type="button" data-quick="${product.id}" aria-label="نظرة سريعة على ${product.name}">نظرة سريعة</button>
         </div>
@@ -929,13 +926,9 @@
         const row = document.createElement("div");
         row.className = "cart-item";
 
-        const thumb = document.createElement("img");
-        thumb.className = "cart-thumb";
-        thumb.src = photoFor(item);
-        thumb.alt = "";
-        thumb.width = 900;
-        thumb.height = 900;
-        thumb.decoding = "async";
+        const thumb = document.createElement("span");
+        thumb.className = "cart-thumb cart-icon-thumb";
+        thumb.innerHTML = iconFor(productById.get(item.id) || item);
 
         const info = document.createElement("div");
         const name = document.createElement("strong");
@@ -1112,11 +1105,7 @@
 
     quickProductId = id;
     quickLastFocus = document.activeElement;
-    quickVisual.innerHTML = `
-      <img class="product-photo" src="${photoFor(product)}" alt="${product.name}"
-        width="900" height="900" decoding="async"
-        onerror="this.closest('.quick-visual').classList.add('no-photo'); this.remove();" />
-      <span class="product-icon">${iconFor(product)}</span>`;
+    quickVisual.innerHTML = `<span class="product-icon">${iconFor(product)}</span>`;
     quickCategory.textContent = product.categoryLabel;
     quickTitle.textContent = product.name;
     quickDesc.textContent = product.description;
