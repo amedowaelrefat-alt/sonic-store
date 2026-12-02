@@ -2581,21 +2581,34 @@ input {
 }
 
 @media (max-width: 720px) {
-  .hero {
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  main { width: 100%; max-width: 100vw; overflow-x: hidden; }
+
+  .site-header {
     width: 100%;
+    max-width: 100vw;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+  }
+  .brand { grid-column: 2; grid-row: 1; justify-self: center; }
+  .nav-toggle { grid-column: 1; grid-row: 1; justify-self: start; }
+  .header-actions { grid-column: 3; grid-row: 1; justify-self: end; }
+
+  .hero {
+    width: 100vw;
+    max-width: 100vw;
+    margin-inline: 0;
     padding-inline: 16px;
   }
-  .hero h1 {
-    width: 100%;
-    text-align: center;
+  .hero-copy,
+  .hero-visual,
+  .phone-stage,
+  .section-heading,
+  .shop-toolbar,
+  .active-filters,
+  .product-grid,
+  .cart-drawer {
+    max-width: 100%;
   }
-  .eyebrow { max-width: 100%; }
-  .hero-actions { flex-direction: column; }
-  .hero-actions .btn { width: 100%; }
-  .hero-meta { gap: 12px; }
-  .hero-meta div { flex: 1 1 0; min-width: 0; }
-  .hero-visual { min-height: 390px; }
-  .phone-stage { width: min(360px, 100%); }
 }
 
 @media (max-width: 520px) {
