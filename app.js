@@ -55,6 +55,16 @@
     const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     scrollProgress.style.transform = `scaleX(${ratio})`;
     floatingOrder.classList.toggle("is-visible", window.scrollY > 620);
+    root.style.setProperty("--scroll-progress", ratio.toFixed(4));
+    root.style.setProperty("--scroll-y", `${window.scrollY}px`);
+
+    $$(".section-heading, .installment-banner, .service-card, .voices-card, .visit-card, .product-card").forEach((element, index) => {
+      const rect = element.getBoundingClientRect();
+      const centerOffset = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+      element.style.setProperty("--scroll-depth", Math.max(-1, Math.min(1, centerOffset)).toFixed(3));
+      element.style.setProperty("--motion-index", String(index % 6));
+    });
+
     scrollTicking = false;
   };
 

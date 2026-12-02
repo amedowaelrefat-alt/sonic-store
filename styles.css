@@ -2512,10 +2512,6 @@ input {
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-nav a { padding-inline: 9px; font-size: 0.8rem; }
-  .shop-toolbar { flex-direction: column; align-items: stretch; }
-  .shop-controls { justify-content: space-between; }
-  .search-field { flex: 1; }
-  .search-field input { width: 100%; }
 }
 
 @media (max-width: 940px) {
@@ -2665,14 +2661,181 @@ input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-  .js .reveal { opacity: 1; transform: none; }
-  .marquee-track { animation: none; }
+  .scroll-art,
+  .scroll-art * { animation: none !important; }
+}
+
+/* scroll art */
+
+.scroll-art {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-orb,
+.scroll-ring,
+.scroll-dots,
+.scroll-bolt {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+.scroll-orb {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: 0.11;
+}
+
+.orb-cyan {
+  top: 18%;
+  inset-inline-end: -70px;
+  background: radial-gradient(circle, var(--accent), transparent 68%);
+  transform: translate3d(0, calc(var(--scroll-progress, 0) * -180px), 0);
+}
+
+.orb-lime {
+  bottom: 8%;
+  inset-inline-start: -90px;
+  background: radial-gradient(circle, var(--accent-2), transparent 68%);
+  transform: translate3d(0, calc(var(--scroll-progress, 0) * 220px), 0);
+}
+
+.scroll-ring {
+  width: 110px;
+  height: 110px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  border-radius: 50%;
+  opacity: 0.34;
+  animation: scrollRingSpin 18s linear infinite;
+}
+
+.ring-one {
+  top: 42%;
+  inset-inline-start: 3%;
+  transform: translateY(calc(var(--scroll-progress, 0) * -140px));
+}
+
+.ring-two {
+  top: 68%;
+  inset-inline-end: 5%;
+  width: 72px;
+  height: 72px;
+  animation-direction: reverse;
+  transform: translateY(calc(var(--scroll-progress, 0) * 160px));
+}
+
+.scroll-dots {
+  color: var(--accent);
+  font-size: 1.4rem;
+  letter-spacing: 7px;
+  opacity: 0.22;
+  animation: scrollDotsFloat 5s ease-in-out infinite;
+}
+
+.dots-one { top: 28%; inset-inline-start: 7%; }
+.dots-two { bottom: 18%; inset-inline-end: 9%; animation-delay: -2.2s; color: var(--accent-2); }
+
+.scroll-bolt {
+  color: var(--accent);
+  font-size: 1.5rem;
+  opacity: 0.28;
+  text-shadow: 0 0 18px currentColor;
+  animation: scrollBoltFloat 6s ease-in-out infinite;
+}
+
+.bolt-one { top: 55%; inset-inline-end: 8%; }
+.bolt-two { top: 78%; inset-inline-start: 12%; animation-delay: -3s; color: var(--accent-2); }
+
+@keyframes scrollRingSpin {
+  to { rotate: 360deg; }
+}
+
+@keyframes scrollDotsFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -22px, 0) scale(1.12); }
+}
+
+@keyframes scrollBoltFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+  50% { transform: translate3d(0, -34px, 0) rotate(8deg); }
+}
+
+.section-heading,
+.installment-banner,
+.service-card,
+.voices-card,
+.visit-card,
+.product-card {
+  --scroll-depth: 0;
+}
+
+.section-heading::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: -10px;
+  width: 160px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  transform: scaleX(clamp(.35, calc(.5 + var(--scroll-depth, 0) * -.4), 1));
+  transform-origin: right;
+  opacity: .7;
+}
+
+.installment-banner::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  inset-inline-start: 0;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);
+  transform: translateY(calc(var(--scroll-depth, 0) * 120px));
+  pointer-events: none;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  inset-inline-end: -35px;
+  top: -35px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  border-radius: 50%;
+  transform: translateY(calc(var(--scroll-depth, 0) * 70px)) rotate(calc(var(--scroll-depth, 0) * 110deg));
+  transition: transform .2s linear;
+}
+
+.product-card::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  width: 44%;
+  height: 180%;
+  inset-block-start: -70%;
+  inset-inline-start: -70%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent);
+  transform: rotate(18deg) translateX(calc(var(--scroll-progress, 0) * 330%));
+  pointer-events: none;
+}
+
+.voices-card::after,
+.visit-card::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  inset-inline-end: -25px;
+  bottom: -25px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--accent-2) 34%, transparent);
+  opacity: .7;
+  animation: scrollRingSpin 16s linear infinite;
 }
