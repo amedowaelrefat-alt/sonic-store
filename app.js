@@ -612,9 +612,6 @@
         <div class="product-visual${product.category === "phone" ? " is-tappable" : ""}"${product.category === "phone" ? ` data-quick="${product.id}" role="button" tabindex="0" aria-label="شوف مواصفات وسعر ${product.name}"` : ""}>
           ${badge}
           <span class="product-icon">${iconFor(product)}</span>
-          <img class="product-photo" src="${photoFor(product)}" alt="${product.name}"
-            width="900" height="900" loading="lazy" decoding="async"
-            onerror="this.closest('.product-visual').classList.add('no-photo'); this.remove();" />
         </div>
         <div class="product-body">
           <span class="product-category">${product.categoryLabel}</span>
@@ -1116,11 +1113,7 @@
 
     quickProductId = id;
     quickLastFocus = document.activeElement;
-    quickVisual.innerHTML = `
-      <img class="product-photo" src="${photoFor(product)}" alt="${product.name}"
-        width="900" height="900" decoding="async"
-        onerror="this.closest('.quick-visual').classList.add('no-photo'); this.remove();" />
-      <span class="product-icon">${iconFor(product)}</span>`;
+    quickVisual.innerHTML = `<span class="product-icon">${iconFor(product)}</span>`;
     quickCategory.textContent = product.categoryLabel;
     quickTitle.textContent = product.name;
     quickDesc.textContent = product.description;
