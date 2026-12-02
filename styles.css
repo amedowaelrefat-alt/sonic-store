@@ -1014,7 +1014,7 @@ input {
   height: 100%;
   padding: 8px 6px 4px;
   border-radius: 17px;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
