@@ -6,7 +6,7 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const numberFormat = new Intl.NumberFormat("ar-EG");
+  const numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
   /* ---------- theme ---------- */
 
