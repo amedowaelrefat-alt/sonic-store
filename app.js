@@ -609,13 +609,12 @@
 
     return `
       <article class="product-card" data-id="${product.id}" style="--i:${index}">
-        <div class="product-visual">
+        <div class="product-visual${product.category === "phone" ? " is-tappable" : ""}"${product.category === "phone" ? ` data-quick="${product.id}" role="button" tabindex="0" aria-label="شوف مواصفات وسعر ${product.name}"` : ""}>
           ${badge}
           <span class="product-icon">${iconFor(product)}</span>
           <img class="product-photo" src="${photoFor(product)}" alt="${product.name}"
             width="900" height="900" loading="lazy" decoding="async"
             onerror="this.closest('.product-visual').classList.add('no-photo'); this.remove();" />
-          <button class="quick-view" type="button" data-quick="${product.id}" aria-label="نظرة سريعة على ${product.name}">نظرة سريعة</button>
         </div>
         <div class="product-body">
           <span class="product-category">${product.categoryLabel}</span>
@@ -1026,6 +1025,15 @@
 
     const quick = event.target.closest("[data-quick]");
     if (quick) openQuick(quick.dataset.quick);
+  });
+
+  productGrid.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const quick = event.target.closest("[data-quick]");
+    if (quick) {
+      event.preventDefault();
+      openQuick(quick.dataset.quick);
+    }
   });
 
   cartItems.addEventListener("click", (event) => {
