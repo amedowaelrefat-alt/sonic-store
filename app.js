@@ -1072,17 +1072,14 @@
     ].join("\n");
 
     const whatsappUrl = `https://wa.me/201062199451?text=${encodeURIComponent(message)}`;
-    const whatsappWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-
-    if (!whatsappWindow) {
-      showToast("اسمح بفتح النوافذ لإرسال الطلب على واتساب.");
-      return;
-    }
 
     cart.clear();
     renderCart();
     closeCart();
-    showToast(`تم فتح واتساب لتأكيد الطلب ${orderNumber}.`);
+    showToast(`جارٍ فتح واتساب لتأكيد الطلب ${orderNumber}.`);
+    window.setTimeout(() => {
+      window.location.href = whatsappUrl;
+    }, 120);
   });
 
   /* ---------- quick view ---------- */

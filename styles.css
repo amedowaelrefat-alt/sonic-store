@@ -45,6 +45,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 24px);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -57,6 +58,7 @@ body {
   line-height: 1.7;
   overflow-x: hidden;
   transition: background-color 0.35s ease, color 0.35s ease;
+  overscroll-behavior-y: none;
 }
 
 body.cart-open,
@@ -2025,14 +2027,6 @@ input {
   font-size: 1.35rem;
 }
 
-.quick-buy strong::after {
-  content: " ج.م";
-  color: var(--muted);
-  font-family: "Cairo", sans-serif;
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
 /* toast */
 
 .toast {
@@ -2615,9 +2609,35 @@ input {
   .chip-b { inset-inline-end: 0; }
   .hero-phone { width: 176px; height: 356px; }
   .phone-screen strong { font-size: 1.3rem; }
-  .cart-drawer { border-radius: 0; }
-  .toast { bottom: 18px; }
-  .floating-order { bottom: 16px; inset-inline-start: 14px; }
+  .cart-drawer {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  .cart-items { min-height: 0; }
+  .cart-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+    background: var(--surface);
+  }
+  .cart-checkout { min-height: 52px; }
+  .quick-modal { padding: 8px; }
+  .quick-card {
+    max-height: calc(100dvh - 16px);
+    overflow-y: auto;
+  }
+  .quick-info { max-height: none; overflow: visible; }
+  .site-header { min-height: 64px; }
+  .nav-toggle { width: 42px; height: 42px; }
+  .header-actions { gap: 6px; }
+  .icon-btn, .cart-btn { width: 42px; height: 42px; }
+  .product-photo { object-fit: contain; }
+  .add-btn, .quick-view { min-height: 44px; }
+  .filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .filter-btn { flex: 0 0 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
