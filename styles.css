@@ -1009,13 +1009,16 @@ input {
 .product-photo {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  display: block;
+  z-index: 5;
+  display: block !important;
   width: 100%;
   height: 100%;
+  padding: 0;
   object-fit: cover;
   border-radius: 17px;
-  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  background: var(--surface);
+  opacity: 1;
+  visibility: visible;
 }
 
 .product-visual:has(.product-photo)::after { display: none; }
@@ -1026,7 +1029,7 @@ input {
 }
 
 .product-visual .product-icon { display: none; }
-.product-visual.no-photo .product-icon { display: block; }
+.product-visual.no-photo .product-icon { display: grid; }
 .quick-visual .product-icon { display: none; }
 .quick-visual.no-photo .product-icon { display: block; }
 
