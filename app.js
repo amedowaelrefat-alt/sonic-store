@@ -1240,4 +1240,39 @@
 
   renderProducts();
   renderCart();
+
+  /* ---------- cursor effect ---------- */
+
+  const cursorGlow = $("#cursorGlow");
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+  if (finePointer && cursorGlow) {
+    let pointerX = window.innerWidth / 2;
+    let pointerY = window.innerHeight / 2;
+
+    window.addEventListener("pointermove", (event) => {
+      pointerX += (event.clientX - pointerX) * 0.28;
+      pointerY += (event.clientY - pointerY) * 0.28;
+      cursorGlow.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
+
+      const card = event.target.closest(".product-card");
+      if (card) {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty("--tilt-x", `${((0.5 - y) * 7).toFixed(2)}deg`);
+        card.style.setProperty("--tilt-y", `${((x - 0.5) * 7).toFixed(2)}deg`);
+        card.style.setProperty("--shine-x", `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty("--shine-y", `${(y * 100).toFixed(1)}%`);
+      }
+    }, { passive: true });
+
+    productGrid?.addEventListener("pointerout", (event) => {
+      const card = event.target.closest(".product-card");
+      if (card) {
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+      }
+    });
+  }
 })();

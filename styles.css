@@ -949,13 +949,28 @@ input {
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   animation: cardIn 0.5s ease both;
   animation-delay: calc(var(--i, 0) * 45ms);
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --shine-x: 50%;
+  --shine-y: 50%;
+  transform: perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(0);
+  transform-style: preserve-3d;
 }
 
-.product-card:hover {
-  transform: translateY(-7px);
-  border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
-  box-shadow: var(--shadow);
+.product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(circle 180px at var(--shine-x) var(--shine-y), rgba(255,255,255,.12), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
+
+.product-card:hover::after { opacity: 1; }
+.product-card:hover { box-shadow: 0 28px 70px rgba(0,0,0,.34), 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent); }
 
 .product-visual {
   position: relative;
@@ -2838,4 +2853,26 @@ input {
   border: 1px dashed color-mix(in srgb, var(--accent-2) 34%, transparent);
   opacity: .7;
   animation: scrollRingSpin 16s linear infinite;
+}
+
+.cursor-glow {
+  position: fixed;
+  top: -170px;
+  inset-inline-start: -170px;
+  z-index: 4;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 10%, transparent), transparent 68%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+@media (pointer: coarse), (max-width: 720px) {
+  .cursor-glow { display: none; }
+  .product-card {
+    transform: none;
+  }
+  .product-card:hover { transform: translateY(-3px); }
 }
