@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img">
+
+  <defs>
+    <linearGradient id="body-realme-14-pro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e9a8"/>
+      <stop offset=".48" stop-color="#e2c355"/>
+      <stop offset="1" stop-color="#b99a2c"/>
+    </linearGradient>
+    <linearGradient id="screen-realme-14-pro" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#1a1408"/>
+      <stop offset=".55" stop-color="#4a3a10"/>
+      <stop offset="1" stop-color="#0b0904"/>
+    </linearGradient>
+    <linearGradient id="glare-realme-14-pro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo-realme-14-pro" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#ffd166" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor-realme-14-pro" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-realme-14-pro" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+<rect width="900" height="900" fill="none"/>
+<circle cx="450" cy="380" r="330" fill="url(#halo-realme-14-pro)"/>
+<ellipse cx="450" cy="806" rx="240" ry="42" fill="url(#floor-realme-14-pro)"/>
+
+  <g filter="url(#soft-realme-14-pro)" opacity=".55">
+    <rect x="316" y="146" width="300" height="610" rx="60" fill="#ffd166" opacity=".35"/>
+  </g>
+  <rect x="300" y="120" width="300" height="610" rx="58" fill="url(#body-realme-14-pro)"/>
+  <rect x="304" y="124" width="292" height="602" rx="55" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2"/>
+  <rect x="315" y="135" width="270" height="580" rx="46" fill="url(#screen-realme-14-pro)"/>
+  <g clip-path="none">
+    <circle cx="450" cy="370" r="150" fill="#c99a15" opacity=".22"/>
+    <circle cx="450" cy="370" r="96" fill="#c99a15" opacity=".26"/>
+    <path d="M315 550 L585 450 L585 700 L315 700 Z" fill="#ffffff" opacity=".05"/>
+  </g>
+  <rect x="315" y="135" width="270" height="580" rx="46" fill="url(#glare-realme-14-pro)"/>
+  <circle cx="450" cy="156" r="9" fill="#0b0f16"/>
+  <circle cx="450" cy="156" r="4" fill="#ffd166" opacity=".55"/>
+  <text x="450" y="420" text-anchor="middle" fill="#ffffff" fill-opacity=".92"
+    font-family="Space Grotesk, Segoe UI, sans-serif" font-size="34" font-weight="700" letter-spacing="4">REALME</text>
+  <text x="450" y="456" text-anchor="middle" fill="#ffffff" fill-opacity=".55"
+    font-family="Space Grotesk, Segoe UI, sans-serif" font-size="17" letter-spacing="7">SONIC</text>
+  <rect x="438" y="680" width="24" height="4" rx="2" fill="#fff" fill-opacity=".55"/>
+  <rect x="295" y="270" width="5" height="46" rx="2.5" fill="#b99a2c"/>
+  <rect x="295" y="332" width="5" height="76" rx="2.5" fill="#b99a2c"/>
+  <rect x="600" y="296" width="5" height="110" rx="2.5" fill="#b99a2c"/>
+  <path d="M346 154 Q450 134 554 154" stroke="#ffffff" stroke-opacity=".16" stroke-width="3" fill="none"/>
+</svg>

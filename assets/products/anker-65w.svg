@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img">
+
+  <defs>
+    <linearGradient id="body-anker-65w" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7edf3"/>
+      <stop offset=".48" stop-color="#b3c0cd"/>
+      <stop offset="1" stop-color="#7d8b9a"/>
+    </linearGradient>
+    <linearGradient id="screen-anker-65w" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#0e1822"/>
+      <stop offset=".55" stop-color="#1b3348"/>
+      <stop offset="1" stop-color="#050b11"/>
+    </linearGradient>
+    <linearGradient id="glare-anker-65w" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo-anker-65w" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#5fd0ff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#5fd0ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor-anker-65w" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-anker-65w" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+<rect width="900" height="900" fill="none"/>
+<circle cx="450" cy="380" r="330" fill="url(#halo-anker-65w)"/>
+<ellipse cx="450" cy="806" rx="240" ry="42" fill="url(#floor-anker-65w)"/>
+
+  <g filter="url(#soft-anker-65w)" opacity=".45">
+    <ellipse cx="450" cy="720" rx="240" ry="36" fill="#5fd0ff" opacity=".4"/>
+  </g>
+  <path d="M470 470 C620 470 660 560 620 640 C590 700 500 700 470 640" fill="none" stroke="url(#body-anker-65w)" stroke-width="26" stroke-linecap="round"/>
+  <rect x="596" y="620" width="74" height="46" rx="14" fill="url(#body-anker-65w)" transform="rotate(24 633 643)"/>
+  <rect x="286" y="250" width="230" height="250" rx="44" fill="url(#body-anker-65w)"/>
+  <rect x="292" y="256" width="218" height="238" rx="39" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+  <rect x="356" y="300" width="90" height="8" rx="4" fill="#0b0f16" opacity=".55"/>
+  <rect x="330" y="520" width="34" height="56" rx="6" fill="#7d8b9a"/>
+  <rect x="438" y="520" width="34" height="56" rx="6" fill="#7d8b9a"/>
+  <text x="401" y="430" text-anchor="middle" fill="#fff" fill-opacity=".92"
+    font-family="Space Grotesk, Segoe UI, sans-serif" font-size="34" font-weight="700" letter-spacing="3">ANKER</text>
+  <text x="401" y="464" text-anchor="middle" fill="#fff" fill-opacity=".55"
+    font-family="Space Grotesk, Segoe UI, sans-serif" font-size="17" letter-spacing="6">65W</text>
+  <g transform="rotate(-18 401 430)" opacity=".18">
+    <path d="M382 402 L420 458" stroke="#5fd0ff" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

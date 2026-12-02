@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img">
+
+  <defs>
+    <linearGradient id="body-hp-pavilion-14" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cfd6df"/>
+      <stop offset=".48" stop-color="#96a1b0"/>
+      <stop offset="1" stop-color="#67717f"/>
+    </linearGradient>
+    <linearGradient id="screen-hp-pavilion-14" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#131a22"/>
+      <stop offset=".55" stop-color="#254b57"/>
+      <stop offset="1" stop-color="#070c10"/>
+    </linearGradient>
+    <linearGradient id="glare-hp-pavilion-14" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo-hp-pavilion-14" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#6fe0c8" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#6fe0c8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor-hp-pavilion-14" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-hp-pavilion-14" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+<rect width="900" height="900" fill="none"/>
+<circle cx="450" cy="380" r="330" fill="url(#halo-hp-pavilion-14)"/>
+<ellipse cx="450" cy="806" rx="240" ry="42" fill="url(#floor-hp-pavilion-14)"/>
+
+  <g filter="url(#soft-hp-pavilion-14)" opacity=".5">
+    <ellipse cx="452" cy="700" rx="300" ry="40" fill="#6fe0c8" opacity=".4"/>
+  </g>
+  <g>
+    <rect x="230" y="200" width="440" height="300" rx="14" fill="url(#body-hp-pavilion-14)"/>
+    <rect x="244" y="214" width="412" height="272" rx="6" fill="url(#screen-hp-pavilion-14)"/>
+    <circle cx="450" cy="330" r="140" fill="#25867a" opacity=".18"/>
+    <circle cx="560" cy="270" r="80" fill="#25867a" opacity=".2"/>
+    <path d="M244 400 L656 300 L656 486 L244 486 Z" fill="#fff" opacity=".05"/>
+    <rect x="244" y="214" width="412" height="272" rx="6" fill="url(#glare-hp-pavilion-14)"/>
+    <text x="450" y="316" text-anchor="middle" fill="#fff" fill-opacity=".92"
+      font-family="Space Grotesk, Segoe UI, sans-serif" font-size="40" font-weight="700" letter-spacing="6">HP</text>
+    <text x="450" y="352" text-anchor="middle" fill="#fff" fill-opacity=".5"
+      font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15" letter-spacing="9">SONIC</text>
+    <circle cx="450" cy="208" r="3.2" fill="#0b0f16"/>
+    <path d="M214 500 H686 L716 552 Q722 566 706 566 H194 Q178 566 184 552 Z" fill="url(#body-hp-pavilion-14)"/>
+    <path d="M214 500 H686 L694 516 H206 Z" fill="#000" opacity=".18"/>
+    <rect x="378" y="524" width="144" height="10" rx="5" fill="#fff" fill-opacity=".16"/>
+    <path d="M214 500 H686" stroke="#fff" stroke-opacity=".14" stroke-width="1.6"/>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img">
+
+  <defs>
+    <linearGradient id="body-sony-wf-1000xm6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#33373d"/>
+      <stop offset=".48" stop-color="#1d2024"/>
+      <stop offset="1" stop-color="#0d0f12"/>
+    </linearGradient>
+    <linearGradient id="screen-sony-wf-1000xm6" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#0d1116"/>
+      <stop offset=".55" stop-color="#1a2634"/>
+      <stop offset="1" stop-color="#05070a"/>
+    </linearGradient>
+    <linearGradient id="glare-sony-wf-1000xm6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo-sony-wf-1000xm6" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#7fe3ff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#7fe3ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor-sony-wf-1000xm6" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-sony-wf-1000xm6" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+<rect width="900" height="900" fill="none"/>
+<circle cx="450" cy="380" r="330" fill="url(#halo-sony-wf-1000xm6)"/>
+<ellipse cx="450" cy="806" rx="240" ry="42" fill="url(#floor-sony-wf-1000xm6)"/>
+
+  <g filter="url(#soft-sony-wf-1000xm6)" opacity=".5">
+    <ellipse cx="450" cy="700" rx="230" ry="38" fill="#7fe3ff" opacity=".45"/>
+  </g>
+  <g transform="translate(0,20)">
+    <rect x="290" y="360" width="320" height="270" rx="90" fill="url(#body-sony-wf-1000xm6)"/>
+    <rect x="296" y="366" width="308" height="258" rx="84" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+    <path d="M290 430 Q450 380 610 430" stroke="#fff" stroke-opacity=".1" stroke-width="2" fill="none"/>
+    <ellipse cx="450" cy="286" rx="46" ry="40" fill="url(#body-sony-wf-1000xm6)" transform="rotate(-14 450 286)"/>
+    <ellipse cx="450" cy="286" rx="30" ry="26" fill="#7fe3ff" opacity=".35" transform="rotate(-14 450 286)"/>
+    <ellipse cx="368" cy="300" rx="40" ry="35" fill="url(#body-sony-wf-1000xm6)" transform="rotate(16 368 300)"/>
+    <ellipse cx="368" cy="300" rx="25" ry="22" fill="#7fe3ff" opacity=".3" transform="rotate(16 368 300)"/>
+    <ellipse cx="532" cy="300" rx="40" ry="35" fill="url(#body-sony-wf-1000xm6)" transform="rotate(-16 532 300)"/>
+    <ellipse cx="532" cy="300" rx="25" ry="22" fill="#7fe3ff" opacity=".3" transform="rotate(-16 532 300)"/>
+    <circle cx="450" cy="560" r="7" fill="#7fe3ff" opacity=".8"/>
+    <text x="450" y="520" text-anchor="middle" fill="#fff" fill-opacity=".9"
+      font-family="Space Grotesk, Segoe UI, sans-serif" font-size="36" font-weight="700" letter-spacing="5">SONY</text>
+  </g>
+</svg>

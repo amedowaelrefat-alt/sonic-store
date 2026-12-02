@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SONIC | هواتف وإكسسوارات أصلية</title>
+  <meta name="description" content="SONIC — متجر هواتف وإكسسوارات أصلية في القاهرة. أحدث الموبايلات، سماعات، شواحن، وساعات، بضمان وتقسيط وتوصيل سريع." />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090d16'/%3E%3Cpath d='M36 6 16 36h12l-4 22 22-32H34l2-20Z' fill='%2356e1ff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="SONIC — الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path class="brand-bolt" d="M23 5 11 23h8l-2 12 13-19h-8l1-11Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="brand-text">SONIC<span>.</span></span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="افتح القائمة">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي">
+      <div class="nav-cats" id="navCats"></div>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="#services">الخدمات</a>
+      <a href="#visit">فرعنا</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="بدّل المظهر" title="بدّل المظهر">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <button class="cart-btn" id="cartBtn" aria-label="افتح السلة" aria-controls="cartDrawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path class="bag-body" d="M5 8h14l-1 12H6L5 8Z" stroke="currentColor" stroke-width="1.8" />
+          <path class="bag-handle" d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" />
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+
+    <div class="mega" id="megaMenu" hidden>
+      <div class="mega-inner">
+        <div class="mega-body">
+          <div class="mega-head">
+            <h3 id="megaTitle">الموبايلات</h3>
+            <div class="mega-head-actions">
+              <button class="mega-all" id="megaAll" type="button">شوف الكل</button>
+              <button class="mega-close" id="megaClose" type="button" aria-label="اقفل قائمة الأقسام">×</button>
+            </div>
+          </div>
+          <div class="mega-brands" id="megaBrands"></div>
+          <div class="mega-foot">
+            <span class="mega-foot-label">الأكثر طلباً</span>
+            <div class="mega-picks" id="megaPicks"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> SONIC STORE · القاهرة الجديدة</span>
+        <h1 id="heroTitle">صوت أحدث، <em>بسرعة الصاروخ</em>.</h1>
+        <p>هواتف وإكسسوارات أصلية بضمان معتمد. بنجيب أحدث الموديلات، وبنظبّطها لك قبل ما تخرج من الفرع.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#shop" data-filter-link="phone">
+            اتفرج على الهواتف
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href="#shop" data-filter-link="accessory">شوف الإكسسوارات</a>
+        </div>
+
+        <dl class="hero-meta">
+          <div><dt>+٢٤</dt><dd>ماركة أصلية</dd></div>
+          <div><dt>١٢ شهر</dt><dd>ضمان معتمد</dd></div>
+          <div><dt>٢٤ ساعة</dt><dd>توصيل سريع</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="phone-stage">
+          <span class="orbit orbit-one"></span>
+          <span class="orbit orbit-two"></span>
+          <span class="orbit orbit-three"></span>
+
+          <div class="signal-bars">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+
+          <div class="hero-phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <span class="screen-bolt">⚡</span>
+              <strong>SONIC</strong>
+              <span class="screen-sub">SOUND · SPEED · SIGNAL</span>
+              <div class="screen-wave">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="screen-dots"><span></span><span></span><span></span></div>
+            </div>
+            <span class="phone-glow"></span>
+          </div>
+
+          <span class="float-chip chip-a"><i></i> 5G فائق السرعة</span>
+          <span class="float-chip chip-b"><i></i> شاشة 120Hz</span>
+          <span class="float-chip chip-c"><i></i> بطارية 5000mAh</span>
+
+          <span class="spark spark-a">✦</span>
+          <span class="spark spark-b">✦</span>
+          <span class="spark spark-c">✦</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#shop">اتفرج على الجديد <span class="mouse"><i></i></span></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>iPhone ⚡ Galaxy ⚡ Nothing ⚡ Xiaomi ⚡ AirPods ⚡ Sony ⚡ Anker ⚡ Apple Watch ⚡</span>
+        <span>iPhone ⚡ Galaxy ⚡ Nothing ⚡ Xiaomi ⚡ AirPods ⚡ Sony ⚡ Anker ⚡ Apple Watch ⚡</span>
+        <span>iPhone ⚡ Galaxy ⚡ Nothing ⚡ Xiaomi ⚡ AirPods ⚡ Sony ⚡ Anker ⚡ Apple Watch ⚡</span>
+      </div>
+    </div>
+
+    <section class="section shop-section" id="shop" aria-labelledby="shopTitle">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker">المتجر</span>
+          <h2 id="shopTitle">اختار جهازك على مزاجك.</h2>
+        </div>
+        <p>هواتف، سماعات، شواحن، وساعات. كل حاجة أصلية، ومكتوب على كل منتج اللي جواه بالظبط.</p>
+      </div>
+
+      <div class="shop-toolbar reveal">
+        <div class="filters" role="group" aria-label="تصفية المنتجات">
+          <button class="filter-btn is-active" data-filter="all" aria-pressed="true">الكل</button>
+          <button class="filter-btn" data-filter="phone" aria-pressed="false">هواتف</button>
+          <button class="filter-btn" data-filter="tablet" aria-pressed="false">تابلت</button>
+          <button class="filter-btn" data-filter="laptop" aria-pressed="false">لابتوب</button>
+          <button class="filter-btn" data-filter="audio" aria-pressed="false">سماعات</button>
+          <button class="filter-btn" data-filter="charger" aria-pressed="false">شواحن</button>
+          <button class="filter-btn" data-filter="accessory" aria-pressed="false">إكسسوارات</button>
+          <button class="filter-btn" data-filter="watch" aria-pressed="false">ساعات</button>
+        </div>
+
+        <div class="shop-controls">
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" /><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+            <span class="sr-only">ابحث في المتجر</span>
+            <input id="searchInput" type="search" inputmode="search" placeholder="دور على موديل أو منتج..." autocomplete="off" />
+          </label>
+          <label class="sort-field">
+            <span class="sr-only">ترتيب المنتجات</span>
+            <select id="sortSelect">
+              <option value="featured">الترتيب: المميز</option>
+              <option value="price-asc">السعر: الأقل الأول</option>
+              <option value="price-desc">السعر: الأعلى الأول</option>
+              <option value="name">الاسم: أ – ي</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="active-filters" id="activeFilters" hidden>
+        <span class="active-filters-label">بتدور على</span>
+        <button class="brand-chip" id="brandChip" type="button" aria-label="شيل فلتر البراند">
+          <span id="brandChipName"></span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>مفيش نتايج بالاسم ده. جرّب كلمة تانية أو شيل الفلتر.</p>
+    </section>
+
+    <section class="installment-banner reveal" aria-label="تقسيط بدون فوايد">
+      <div class="installment-copy">
+        <span class="installment-kicker">SONIC PAY</span>
+        <h2>قسّط على ١٢ شهر، من غير فوايد.</h2>
+        <p>أي جهاز فوق ٥٠٠٠ ج.م. بطاقة رقم قومي + إثبات دخل، والموافقة في نفس اليوم.</p>
+      </div>
+      <div class="installment-visual" aria-hidden="true">
+        <span class="coin">ج</span>
+        <span class="coin">م</span>
+        <span class="coin">١٢</span>
+      </div>
+      <a class="btn btn-primary" href="#visit">اعرف الشروط</a>
+    </section>
+
+    <section class="section services-section" id="services" aria-labelledby="servicesTitle">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker">ليه SONIC؟</span>
+          <h2 id="servicesTitle">الخدمة بعد البيع، مش كلام.</h2>
+        </div>
+        <p>بنقف معاك من أول ما تختار، لحد ما الجهاز يبقى في إيدك وبيشتغل زي الفل.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path class="shield-path" d="M24 6 38 12v11c0 9-6 15-14 19-8-4-14-10-14-19V12l14-6Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" /><path d="m18 24 4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span>
+          <h3>ضمان أصلي</h3>
+          <p>١٢ شهر على كل جهاز، وصيانة معتمدة بقطع غيار أصلية.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path class="truck-wheel" d="M14 34a4 4 0 1 0 0 .1M34 34a4 4 0 1 0 0 .1" stroke="currentColor" stroke-width="2.5" /><path d="M6 14h18v18H6zM24 20h9l6 7v5h-6" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" /><path class="speed-line" d="M10 24h8M8 29h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
+          </span>
+          <h3>توصيل نفس اليوم</h3>
+          <p>القاهرة والجيزة في نفس اليوم، وباقي المحافظات خلال ٤٨ ساعة.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="7" y="12" width="34" height="24" rx="5" stroke="currentColor" stroke-width="2.5" /><path d="M7 20h34M14 28h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /><circle class="card-chip" cx="34" cy="28" r="3" stroke="currentColor" stroke-width="2.5" /></svg>
+          </span>
+          <h3>تقسيط مرن</h3>
+          <p>١٢ شهر بدون فوايد، أو ٢٤ شهر بفوايد مخففة. بدون تعقيد.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M14 20h20v16a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V20Z" stroke="currentColor" stroke-width="2.5" /><path d="M18 20v-5a6 6 0 0 1 12 0v5" stroke="currentColor" stroke-width="2.5" /><path class="gear-small" d="M24 26v6M21 29h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
+          </span>
+          <h3>ضبط وتركيب</h3>
+          <p>نقل بيانات، تركيب حماية، وضبط إعدادات الجهاز قبل التسليم.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section voices-section" id="voices" aria-labelledby="voicesTitle">
+      <div class="voices-card reveal">
+        <div class="voices-head">
+          <div>
+            <span class="section-kicker">من العملاء</span>
+            <h2 id="voicesTitle">بيقولوا إيه عن SONIC؟</h2>
+          </div>
+          <div class="carousel-controls">
+            <button id="prevQuote" aria-label="الاقتباس السابق">←</button>
+            <button id="nextQuote" aria-label="الاقتباس التالي">→</button>
+          </div>
+        </div>
+
+        <blockquote id="quoteBox" aria-live="polite">
+          <p id="quoteText">«طلبت آيفون قبل الضهر، وصلني نفس اليوم ومتظبط على طول. أول مرة أحس إن المتجر بيعرف بيبيع إيه.»</p>
+          <footer><strong id="quoteName">أحمد م.</strong><span id="quoteRole">مهندس برمجيات · مدينة نصر</span></footer>
+        </blockquote>
+
+        <div class="carousel-dots" id="quoteDots" aria-label="اختار اقتباس"></div>
+      </div>
+    </section>
+
+    <section class="section visit-section" id="visit" aria-labelledby="visitTitle">
+      <div class="visit-copy reveal">
+        <span class="section-kicker">فرعنا</span>
+        <h2 id="visitTitle">تعالى جرّب الجهاز في إيدك.</h2>
+        <p>SONIC — مول سيتي بلازا، الدور الأول، محل ١١٤. جنب الكافيه، هتلاقي اللوجو الأزرق.</p>
+
+        <ul class="visit-list">
+          <li>
+            <span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="pin-bounce" d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="1.8" /><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.8" /></svg></span>
+            <span><strong>العنوان</strong> سيتي بلازا، الدور الأول، محل ١١٤</span>
+          </li>
+          <li>
+            <span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle class="clock-spin" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" /><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg></span>
+            <span><strong>الساعات</strong> كل يوم ١٠ الصبح — ١٢ بالليل</span>
+          </li>
+          <li>
+            <span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="phone-ring" d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></svg></span>
+            <span><strong>كلّمنا</strong> <a href="tel:+201000000000">٠١٠٠ ٠٠٠ ٠٠٠٠</a></span>
+          </li>
+        </ul>
+
+        <div class="visit-actions">
+          <a class="btn btn-primary" href="mailto:hello@sonic.store?subject=استفسار%20عن%20منتج">احجز جهازك</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=City+Plaza+Mall+Cairo">افتح الخريطة</a>
+        </div>
+      </div>
+
+      <div class="visit-map reveal" aria-hidden="true">
+        <div class="map-grid"></div>
+        <div class="map-road road-a"></div>
+        <div class="map-road road-b"></div>
+        <div class="map-block block-a"></div>
+        <div class="map-block block-b"></div>
+        <div class="map-block block-c"></div>
+        <div class="map-pin">
+          <svg viewBox="0 0 48 48" fill="none"><path class="pin-bounce" d="M24 44s16-13.5 16-26a16 16 0 1 0-32 0c0 12.5 16 26 16 26Z" fill="currentColor" /><circle cx="24" cy="18" r="6" fill="#07090f" /></svg>
+          <span>SONIC هنا</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#top" aria-label="العودة للأعلى">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M23 5 11 23h8l-2 12 13-19h-8l1-11Z" fill="currentColor" /></svg>
+      </span>
+      <span class="brand-text">SONIC<span>.</span></span>
+    </a>
+    <p>هواتف وإكسسوارات أصلية، بضمان وخدمة تستاهل.</p>
+    <nav aria-label="روابط التذييل">
+      <a href="#shop">المتجر</a>
+      <a href="#services">الخدمات</a>
+      <a href="#voices">آراء العملاء</a>
+      <a href="#visit">فرعنا</a>
+      <a href="mailto:hello@sonic.store">راسلنا</a>
+    </nav>
+    <small>© ٢٠٢٦ SONIC STORE. كل الحقوق محفوظة.</small>
+  </footer>
+
+  <a class="floating-order" id="floatingOrder" href="#shop" aria-label="اطلب دلوقتي">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 8h14l-1 12H6L5 8Z" stroke="currentColor" stroke-width="1.8" />
+      <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" />
+    </svg>
+    <span>اطلب دلوقتي</span>
+  </a>
+
+  <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cart-head">
+      <h2 id="cartTitle">سلتك</h2>
+      <button class="cart-close" id="cartClose" aria-label="اقفل السلة">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>الإجمالي</span><strong id="cartTotal">٠ ج.م</strong></div>
+      <button class="btn btn-primary cart-checkout" id="checkoutBtn">تأكيد الطلب</button>
+    </div>
+  </aside>
+
+  <div class="quick-modal" id="quickModal" hidden>
+    <div class="quick-backdrop" data-close-modal></div>
+    <div class="quick-card" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
+      <button class="quick-close" id="quickClose" aria-label="اقفل التفاصيل" data-close-modal>×</button>
+      <div class="quick-visual" id="quickVisual" aria-hidden="true"></div>
+      <div class="quick-info">
+        <span class="quick-category" id="quickCategory"></span>
+        <h2 id="quickTitle"></h2>
+        <p id="quickDesc"></p>
+        <ul class="quick-specs" id="quickSpecs"></ul>
+        <div class="quick-buy">
+          <strong id="quickPrice"></strong>
+          <button class="btn btn-primary" id="quickAdd" type="button">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

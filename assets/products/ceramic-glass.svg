@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img">
+
+  <defs>
+    <linearGradient id="body-ceramic-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7e6f5"/>
+      <stop offset=".48" stop-color="#9db8cf"/>
+      <stop offset="1" stop-color="#6a869e"/>
+    </linearGradient>
+    <linearGradient id="screen-ceramic-glass" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#0d1a26"/>
+      <stop offset=".55" stop-color="#1b3a4f"/>
+      <stop offset="1" stop-color="#050c12"/>
+    </linearGradient>
+    <linearGradient id="glare-ceramic-glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo-ceramic-glass" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#56e1ff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#56e1ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor-ceramic-glass" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-ceramic-glass" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+<rect width="900" height="900" fill="none"/>
+<circle cx="450" cy="380" r="330" fill="url(#halo-ceramic-glass)"/>
+<ellipse cx="450" cy="806" rx="240" ry="42" fill="url(#floor-ceramic-glass)"/>
+
+  <g filter="url(#soft-ceramic-glass)" opacity=".45">
+    <ellipse cx="450" cy="760" rx="210" ry="32" fill="#56e1ff" opacity=".4"/>
+  </g>
+  <g transform="rotate(-12 450 460)">
+    <rect x="292" y="170" width="316" height="580" rx="34" fill="#1b3a4f" opacity=".16"/>
+    <rect x="292" y="170" width="316" height="580" rx="34" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="3"/>
+    <rect x="306" y="184" width="288" height="552" rx="26" fill="url(#glare-ceramic-glass)"/>
+    <path d="M330 690 L570 240" stroke="#fff" stroke-opacity=".18" stroke-width="26"/>
+    <text x="450" y="430" text-anchor="middle" fill="#fff" fill-opacity=".8"
+      font-family="Space Grotesk, Segoe UI, sans-serif" font-size="34" font-weight="700" letter-spacing="6">9H</text>
+    <text x="450" y="470" text-anchor="middle" fill="#fff" fill-opacity=".55"
+      font-family="Space Grotesk, Segoe UI, sans-serif" font-size="18" letter-spacing="5">SONIC</text>
+  </g>
+  <g fill="#56e1ff" opacity=".75">
+    <circle cx="668" cy="230" r="7"/>
+    <circle cx="700" cy="286" r="4"/>
+    <circle cx="640" cy="176" r="3"/>
+  </g>
+</svg>

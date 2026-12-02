@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img">
+
+  <defs>
+    <linearGradient id="body-powerbank-20k" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7edf3"/>
+      <stop offset=".48" stop-color="#b3c0cd"/>
+      <stop offset="1" stop-color="#7d8b9a"/>
+    </linearGradient>
+    <linearGradient id="screen-powerbank-20k" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#0e1822"/>
+      <stop offset=".55" stop-color="#1b3348"/>
+      <stop offset="1" stop-color="#050b11"/>
+    </linearGradient>
+    <linearGradient id="glare-powerbank-20k" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo-powerbank-20k" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#5fd0ff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#5fd0ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor-powerbank-20k" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-powerbank-20k" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+<rect width="900" height="900" fill="none"/>
+<circle cx="450" cy="380" r="330" fill="url(#halo-powerbank-20k)"/>
+<ellipse cx="450" cy="806" rx="240" ry="42" fill="url(#floor-powerbank-20k)"/>
+
+  <g filter="url(#soft-powerbank-20k)" opacity=".45">
+    <ellipse cx="450" cy="740" rx="220" ry="34" fill="#5fd0ff" opacity=".4"/>
+  </g>
+  <rect x="300" y="200" width="300" height="500" rx="46" fill="url(#body-powerbank-20k)"/>
+  <rect x="306" y="206" width="288" height="488" rx="41" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+  <rect x="336" y="300" width="228" height="120" rx="20" fill="url(#screen-powerbank-20k)"/>
+  <text x="450" y="372" text-anchor="middle" fill="#fff" fill-opacity=".95"
+    font-family="Space Grotesk, Segoe UI, sans-serif" font-size="52" font-weight="700">100%</text>
+  <g fill="none" stroke="#5fd0ff" stroke-width="6" stroke-linecap="round">
+    <path d="M356 520 h40 M356 560 h40 M356 600 h40"/>
+  </g>
+  <text x="470" y="540" fill="#fff" fill-opacity=".9"
+    font-family="Space Grotesk, Segoe UI, sans-serif" font-size="30" font-weight="700" letter-spacing="2">ANKER</text>
+  <text x="470" y="580" fill="#fff" fill-opacity=".5"
+    font-family="Space Grotesk, Segoe UI, sans-serif" font-size="22" letter-spacing="3">20000 mAh</text>
+  <rect x="392" y="660" width="116" height="12" rx="6" fill="#0b0f16" opacity=".5"/>
+</svg>

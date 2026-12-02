@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img">
+
+  <defs>
+    <linearGradient id="body-asus-vivobook-15" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2f38"/>
+      <stop offset=".48" stop-color="#1b1f26"/>
+      <stop offset="1" stop-color="#101317"/>
+    </linearGradient>
+    <linearGradient id="screen-asus-vivobook-15" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#131a2b"/>
+      <stop offset=".55" stop-color="#233463"/>
+      <stop offset="1" stop-color="#070a12"/>
+    </linearGradient>
+    <linearGradient id="glare-asus-vivobook-15" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo-asus-vivobook-15" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#7fa6ff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#7fa6ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor-asus-vivobook-15" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-asus-vivobook-15" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+<rect width="900" height="900" fill="none"/>
+<circle cx="450" cy="380" r="330" fill="url(#halo-asus-vivobook-15)"/>
+<ellipse cx="450" cy="806" rx="240" ry="42" fill="url(#floor-asus-vivobook-15)"/>
+
+  <g filter="url(#soft-asus-vivobook-15)" opacity=".5">
+    <ellipse cx="452" cy="700" rx="300" ry="40" fill="#7fa6ff" opacity=".4"/>
+  </g>
+  <g>
+    <rect x="230" y="200" width="440" height="300" rx="14" fill="url(#body-asus-vivobook-15)"/>
+    <rect x="244" y="214" width="412" height="272" rx="6" fill="url(#screen-asus-vivobook-15)"/>
+    <circle cx="450" cy="330" r="140" fill="#3f5fd6" opacity=".18"/>
+    <circle cx="560" cy="270" r="80" fill="#3f5fd6" opacity=".2"/>
+    <path d="M244 400 L656 300 L656 486 L244 486 Z" fill="#fff" opacity=".05"/>
+    <rect x="244" y="214" width="412" height="272" rx="6" fill="url(#glare-asus-vivobook-15)"/>
+    <text x="450" y="316" text-anchor="middle" fill="#fff" fill-opacity=".92"
+      font-family="Space Grotesk, Segoe UI, sans-serif" font-size="40" font-weight="700" letter-spacing="6">ASUS</text>
+    <text x="450" y="352" text-anchor="middle" fill="#fff" fill-opacity=".5"
+      font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15" letter-spacing="9">SONIC</text>
+    <circle cx="450" cy="208" r="3.2" fill="#0b0f16"/>
+    <path d="M214 500 H686 L716 552 Q722 566 706 566 H194 Q178 566 184 552 Z" fill="url(#body-asus-vivobook-15)"/>
+    <path d="M214 500 H686 L694 516 H206 Z" fill="#000" opacity=".18"/>
+    <rect x="378" y="524" width="144" height="10" rx="5" fill="#fff" fill-opacity=".16"/>
+    <path d="M214 500 H686" stroke="#fff" stroke-opacity=".14" stroke-width="1.6"/>
+  </g>
+</svg>

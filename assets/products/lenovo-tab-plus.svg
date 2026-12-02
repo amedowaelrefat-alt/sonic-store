@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img">
+
+  <defs>
+    <linearGradient id="body-lenovo-tab-plus" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cfd6df"/>
+      <stop offset=".48" stop-color="#96a1b0"/>
+      <stop offset="1" stop-color="#67717f"/>
+    </linearGradient>
+    <linearGradient id="screen-lenovo-tab-plus" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#131a22"/>
+      <stop offset=".55" stop-color="#254b57"/>
+      <stop offset="1" stop-color="#070c10"/>
+    </linearGradient>
+    <linearGradient id="glare-lenovo-tab-plus" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo-lenovo-tab-plus" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#6fe0c8" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#6fe0c8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floor-lenovo-tab-plus" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-lenovo-tab-plus" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+<rect width="900" height="900" fill="none"/>
+<circle cx="450" cy="380" r="330" fill="url(#halo-lenovo-tab-plus)"/>
+<ellipse cx="450" cy="806" rx="240" ry="42" fill="url(#floor-lenovo-tab-plus)"/>
+
+  <g filter="url(#soft-lenovo-tab-plus)" opacity=".5">
+    <rect x="254" y="178" width="428" height="560" rx="40" fill="#6fe0c8" opacity=".32"/>
+  </g>
+  <rect x="236" y="150" width="428" height="560" rx="38" fill="url(#body-lenovo-tab-plus)"/>
+  <rect x="240" y="154" width="420" height="552" rx="35" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+  <rect x="256" y="170" width="388" height="520" rx="24" fill="url(#screen-lenovo-tab-plus)"/>
+  <circle cx="450" cy="350" r="180" fill="#25867a" opacity=".18"/>
+  <circle cx="450" cy="350" r="110" fill="#25867a" opacity=".22"/>
+  <path d="M256 530 L644 400 L644 670 L256 670 Z" fill="#fff" opacity=".05"/>
+  <rect x="256" y="170" width="388" height="520" rx="24" fill="url(#glare-lenovo-tab-plus)"/>
+  <circle cx="450" cy="184" r="5" fill="#0b0f16"/>
+  <text x="450" y="450" text-anchor="middle" fill="#fff" fill-opacity=".9"
+    font-family="Space Grotesk, Segoe UI, sans-serif" font-size="38" font-weight="700" letter-spacing="5">LENOVO</text>
+  <text x="450" y="486" text-anchor="middle" fill="#fff" fill-opacity=".5"
+    font-family="Space Grotesk, Segoe UI, sans-serif" font-size="16" letter-spacing="8">SONIC</text>
+</svg>
